@@ -5,60 +5,247 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Tomato Games</title>
 <meta name="description" content="Privacy policy for all Tomato Games games.">
+<meta name="theme-color" content="#e8462f">
+<meta property="og:title" content="Privacy Policy · Tomato Games">
+<meta property="og:description" content="Privacy policy for all Tomato Games games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomatotomatogames.com/privacy-policy.html">
+<meta property="og:image" content="https://tomatotomatogames.com/fusion-masters/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tomatotomatogames.com/privacy-policy.html">
 <link rel="icon" href="/favicon.png">
 <style>
-  :root { --bg: #fff8f2; --card: #ffffff; --ink: #24161a; --muted: #6f5f63; --line: #f0dfd5; --accent: #e8462f; --accent-ink: #fff; }
+  :root { --bg: #fffaf6; --card: #ffffff; --ink: #1d1216; --muted: #6b5a5e; --line: #f1e2d9; --accent: #e8462f; --accent2: #ff8a3d;
+          --accent-ink: #fff; --accent-text: #c4321c; --good: #1f9d55; --shadow: 0 1px 2px rgba(60,20,10,.06), 0 14px 34px -14px rgba(60,20,10,.22); }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #1a1214; --card: #251a1d; --ink: #f6ece8; --muted: #b9a8ab; --line: #3a2a2e; --accent: #ff6a52; --accent-ink: #1a1214; }
+    :root { --bg: #140e10; --card: #211719; --ink: #f7ede9; --muted: #b8a6aa; --line: #33262a; --accent: #ff5f45; --accent2: #ffa057;
+            --accent-ink: #1a0f0f; --accent-text: #ff7a62; --good: #3ccf7a; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.7); }
   }
-  :root[data-theme="dark"] { --bg: #1a1214; --card: #251a1d; --ink: #f6ece8; --muted: #b9a8ab; --line: #3a2a2e; --accent: #ff6a52; --accent-ink: #1a1214; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 56px; }
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
-  header a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 12px; }
-  .logo { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 22px; }
-  header b { font-size: 20px; }
-  .lead { color: var(--muted); margin: -10px 0 26px; }
-  .game { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-bottom: 18px; }
-  .game > a { color: inherit; text-decoration: none; display: block; }
-  .game img.banner { width: 100%; display: block; }
-  .body { padding: 22px 24px 26px; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
-  .body img.icon { width: 96px; height: 96px; border-radius: 22px; flex: none; }
-  .body div { flex: 1 1 280px; }
-  h1 { margin: 0 0 4px; font-size: 28px; }
-  h1.small { font-size: 24px; }
-  .tag { color: var(--muted); margin: 0 0 12px; }
-  .badge { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; border-radius: 999px;
-           padding: 7px 16px; font-size: 15px; text-decoration: none; }
-  h2 { font-size: 21px; margin: 34px 0 14px; }
-  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 30%); gap: 12px; overflow-x: auto;
-           scroll-snap-type: x mandatory; padding-bottom: 8px; }
-  .shots img { width: 100%; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; display: block; }
-  @media (min-width: 760px) { .shots { grid-auto-columns: calc((100% - 36px) / 4); } }
-  .shots.wide { grid-auto-columns: minmax(260px, 85%); }
-  @media (min-width: 760px) { .shots.wide { grid-auto-columns: calc((100% - 12px) / 2); } }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 0; }
-  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-  .features b { display: block; }
-  .features span { color: var(--muted); font-size: 15px; }
-  footer { margin-top: 36px; color: var(--muted); font-size: 15px; display: flex; gap: 18px; flex-wrap: wrap; }
-  a { color: var(--accent); }
-  .policy h2 { font-size: 19px; margin: 26px 0 8px; }
-  .policy p, .policy li { overflow-wrap: anywhere; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .brand { font-family: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", system-ui, sans-serif;
+                       letter-spacing: -.02em; line-height: 1.1; }
+  a { color: var(--accent-text); }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
   .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 80%, transparent);
+         backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent2), var(--accent));
+          display: grid; place-items: center; font-size: 19px; box-shadow: 0 6px 16px -6px var(--accent); }
+  .nav nav { display: flex; align-items: center; gap: 22px; }
+  .nav nav a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .nav nav a:not(.btn):hover { color: var(--ink); }
+  @media (max-width: 520px) { .nav nav a:not(.btn) { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; font: inherit;
+         font-weight: 700; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent2), var(--accent));
+         padding: 13px 22px; border-radius: 14px; text-decoration: none; white-space: nowrap;
+         box-shadow: 0 8px 20px -8px var(--accent); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px var(--accent); }
+  .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+  .btn.sm { padding: 9px 16px; font-size: 15px; border-radius: 12px; }
+  .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 72px 0 84px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(40% 55% at 82% 35%, color-mix(in srgb, var(--accent2) 30%, transparent), transparent 70%),
+                radial-gradient(35% 50% at 8% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--accent-text);
+             background: color-mix(in srgb, var(--accent) 11%, transparent); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 66px); margin: 0 0 18px; font-weight: 850; }
+  .grad { background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+  .collage { position: relative; aspect-ratio: 1 / .98; }
+  .collage img { position: absolute; border-radius: 20px; box-shadow: var(--shadow); border: 4px solid var(--card); background: var(--card); }
+  .collage .b1 { width: 82%; top: 2%; right: 0; transform: rotate(3deg); }
+  .collage .b2 { width: 82%; bottom: 4%; left: 0; transform: rotate(-4deg); }
+  .collage .i1, .collage .i2 { width: 22%; border-radius: 24%; }
+  .collage .i1 { top: -2%; left: 6%; transform: rotate(-8deg); }
+  .collage .i2 { bottom: 0; right: 6%; transform: rotate(8deg); }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; gap: 36px; } .hero { padding: 44px 0 56px; } }
+
+  .block { padding: 56px 0; }
+  .head { margin-bottom: 26px; }
+  .head h2 { font-size: clamp(28px, 4vw, 40px); margin: 0; }
+  .head p { margin: 8px 0 0; color: var(--muted); }
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+          color: inherit; text-decoration: none; display: flex; flex-direction: column; transition: transform .2s; }
+  .card:hover { transform: translateY(-4px); }
+  .card .banner { width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; display: block; }
+  .card .meta { display: flex; gap: 16px; padding: 0 22px 24px; align-items: flex-start; margin-top: -34px; flex: 1; }
+  .card .icon { width: 76px; height: 76px; border-radius: 20px; border: 4px solid var(--card); box-shadow: var(--shadow); flex: none; background: var(--card); }
+  .card h3 { margin: 42px 0 4px; font-size: 22px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .card .go { font-weight: 700; color: var(--accent-text); font-size: 15px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+          background: color-mix(in srgb, var(--accent2) 16%, transparent); color: var(--ink); margin-right: 10px; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+  .pill.live::before { background: var(--good); }
+
+  .join-card { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 48px); display: grid;
+               grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; color: #fff4ee;
+               background: radial-gradient(60% 90% at 100% 0%, rgba(255,138,61,.45), transparent 70%), linear-gradient(135deg, #2a1216, #5a1d17 60%, #8a3019); }
+  .join-card h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; }
+  .join-card p { margin: 0; opacity: .85; }
+  @media (max-width: 760px) { .join-card { grid-template-columns: 1fr; } }
+  .wishlist { position: relative; }
+  .wishlist .field { display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
+  .wishlist .field:focus-within { outline: 3px solid var(--accent2); outline-offset: 2px; }
+  .wishlist input[type=email] { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 10px 12px; color: #1d1216; outline: none; }
+  .wishlist .btn { --accent-ink: #fff; }
+  @media (max-width: 420px) { .wishlist .field { flex-direction: column; } }
+  .wishlist .fine { font-size: 13px; opacity: .75; margin: 10px 0 0; }
+  .wishlist .fine a { color: inherit; }
+  .wishlist .msg { min-height: 1.4em; margin: 8px 0 0; font-weight: 700; }
+  .wishlist.done .field, .wishlist.done .fine { display: none; }
+  .wishlist.done .msg { font-size: 18px; }
+  .hp { position: absolute; left: -9999px; }
+
+  .ghero { position: relative; isolation: isolate; padding: 36px 0 24px; }
+  .ghero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(45% 60% at 90% 0%, color-mix(in srgb, var(--accent2) 24%, transparent), transparent 70%); }
+  .ghero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center; }
+  .gbanner { grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 28px; display: block;
+             box-shadow: var(--shadow); transform: rotate(1.5deg); }
+  .ghead { grid-column: 1; grid-row: 1; }
+  .gtitle { display: flex; gap: 18px; align-items: center; }
+  .gicon { width: 92px; height: 92px; border-radius: 24px; border: 4px solid var(--card); box-shadow: var(--shadow); background: var(--card); flex: none; }
+  .gtitle h1 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 8px; font-weight: 850; }
+  .ghead .lead { margin: 18px 0; font-size: 18px; }
+  .ghead .join-card { grid-template-columns: 1fr; gap: 14px; padding: 26px; border-radius: 24px; margin-top: 20px; }
+  .ghead .join-card h2 { font-size: 26px; margin: 0 0 6px; }
+  @media (max-width: 860px) { .ghero .wrap { grid-template-columns: 1fr; gap: 24px; } .gbanner, .ghead { grid-column: 1; grid-row: auto; } .gbanner { transform: none; } }
+
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(160px, 30%); gap: 14px; overflow-x: auto;
+           scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .shots figure { margin: 0; scroll-snap-align: start; }
+  .shots img { width: 100%; border-radius: 18px; border: 1px solid var(--line); display: block; box-shadow: var(--shadow); }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  @media (min-width: 760px) { .shots { grid-auto-columns: calc((100% - 42px) / 4); } }
+  .shots.wide { grid-auto-columns: minmax(270px, 85%); }
+  @media (min-width: 760px) { .shots.wide { grid-auto-columns: calc((100% - 14px) / 2); } }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; padding: 0; list-style: none; margin: 0; }
+  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .features b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .features span { color: var(--muted); font-size: 15px; }
+
+  .policy { max-width: 780px; padding-top: 40px; padding-bottom: 20px; }
+  .policy h1 { font-size: clamp(32px, 5vw, 44px); margin: 0 0 8px; }
+  .policy h2 { font-size: 21px; margin: 30px 0 8px; }
+  .policy p, .policy li { overflow-wrap: anywhere; }
+
+  .foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 32px 0 40px; color: var(--muted); font-size: 15px; }
+  .foot .wrap { display: flex; gap: 18px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .foot nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .foot a, .linkbtn { color: var(--muted); }
+  .linkbtn { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; text-decoration: underline; }
+
+  .consent { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: 16px; max-width: 560px; margin: 0 auto; display: flex; gap: 14px;
+             align-items: center; flex-wrap: wrap; justify-content: flex-end; background: var(--card); border: 1px solid var(--line);
+             border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); font-size: 14px; }
+  .consent p { margin: 0; flex: 1 1 260px; }
+  .consent div { display: flex; gap: 8px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
+<script>
+var CFG = {"ga4": "", "clarity": "", "wishlist": ""};
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+var consent = localStorage.getItem("consent");
+// EEA, UK and Switzerland: no analytics cookies until the visitor accepts. Elsewhere: on unless they decline.
+var EEA = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+var denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" };
+gtag("consent", "default", Object.assign({}, denied, { region: EEA }));
+gtag("consent", "default", Object.assign({}, denied, { analytics_storage: "granted" }));
+if (consent) gtag("consent", "update", { analytics_storage: consent });
+if (CFG.ga4) {
+  gtag("js", new Date()); gtag("config", CFG.ga4);
+  var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4; document.head.appendChild(g);
+}
+if (CFG.clarity) {
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CFG.clarity);
+  if (consent) clarity("consentv2", { ad_Storage: "denied", analytics_Storage: consent });
+}
+function setConsent(v) {
+  localStorage.setItem("consent", v);
+  gtag("consent", "update", { analytics_storage: v });
+  if (window.clarity) clarity("consentv2", { ad_Storage: "denied", analytics_Storage: v });
+  document.getElementById("consent").hidden = true;
+}
+
+// Remember which ad brought the visitor, so a sign-up on another page still records it.
+var q = new URLSearchParams(location.search), utm = {};
+["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
+if (Object.keys(utm).length) sessionStorage.setItem("utm", JSON.stringify(utm));
+
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("consent");
+  if (!consent && (CFG.ga4 || CFG.clarity)) box.hidden = false;
+  document.querySelectorAll("[data-consent]").forEach(function (b) { b.onclick = function () { setConsent(b.dataset.consent); }; });
+  var open = document.getElementById("cookie-settings");
+  if (open) open.onclick = function () { box.hidden = false; };
+
+  // Every link and button click becomes a "ui_click" event with its label.
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest("a, button");
+    if (el) gtag("event", "ui_click", { label: (el.dataset.track || el.textContent).trim().slice(0, 80), link_url: el.href || "" });
+  });
+
+  document.querySelectorAll("form.wishlist").forEach(function (f) {
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var msg = f.querySelector(".msg"), btn = f.querySelector("button");
+      if (!CFG.wishlist) { msg.textContent = "Sign-ups open very soon. Please check back!"; return; }
+      var data = new URLSearchParams(new FormData(f));
+      var u = JSON.parse(sessionStorage.getItem("utm") || "{}");
+      Object.keys(u).forEach(function (k) { data.set(k, u[k]); });
+      data.set("page", location.pathname);
+      btn.disabled = true; msg.textContent = "Joining…";
+      fetch(CFG.wishlist, { method: "POST", body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || "failed");
+          f.classList.add("done");
+          msg.textContent = "🎉 You're on the list! We'll email you when there's something to play.";
+          gtag("event", "generate_lead", { game: data.get("game") || "studio" });
+          if (window.clarity) clarity("event", "wishlist_signup");
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          msg.textContent = err.message === "invalid" ? "That email address doesn't look right. Please check it."
+                                                      : "Something went wrong on our side. Please try again in a moment.";
+        });
+    });
+  });
+});
+</script>
 </head>
 <body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">🍅</span>Tomato Games</a>
+  <nav><a href="/#games">Games</a><a href="mailto:support@tomatotomatogames.com">Contact</a><a class="btn sm" href="#join" data-track="nav: join">Join the testers</a></nav>
+</div></header>
 <main>
-  <header><a href="/"><span class="logo" aria-hidden="true">🍅</span><b>Tomato Games</b></a></header>
-  <article class="policy">
+  <article class="policy wrap">
   <h1>Privacy Policy</h1>
-  <p class="muted">Tomato Games &middot; Last updated: 24 November 2026</p>
+  <p class="muted">Tomato Games &middot; Last updated: 29 November 2026</p>
 
   <p>This policy applies to all mobile games published by <strong>Tomato Games</strong> ("we", "us") on Google Play
-  (each a "Game"), currently: <a href="/fusion-masters/">Fusion Masters</a>, <a href="/evolution-race/">Evolution Race</a>. It explains what information the Games collect, how it is used and the
-  choices you have. Except for our online games (<a href="/fusion-masters/">Fusion Masters</a>), the Games do not ask you to create an account. We never ask for your name, email or phone number.</p>
+  (each a "Game"), currently: <a href="/fusion-masters/">Fusion Masters</a>, <a href="/evolution-race/">Evolution Race</a>, and to this website (section 10). It explains what information the Games
+  collect, how it is used and the choices you have. Except for our online games (<a href="/fusion-masters/">Fusion Masters</a>), the Games do not ask you to create an account. We never ask for your name, email or phone number.</p>
 
   <h2>1. Information stored on your device</h2>
   <p>Your game progress (levels, coins, gems, upgrades, settings such as sound and vibration) is saved on your device.
@@ -122,9 +309,9 @@
 
   <h2>6. Your rights (GDPR, UK GDPR, CCPA and similar laws)</h2>
   <p>Depending on where you live, you may have the right to access, correct or delete personal information, to object to
-  or restrict its processing, and to withdraw consent. Because we do not hold personal information ourselves, most
-  requests are handled by the services in section 3; we will help you with any request sent to the contact address
-  below. The legal bases for processing are your consent (personalised ads) and our legitimate interest in providing and
+  or restrict its processing, and to withdraw consent. We handle requests about the data we hold ourselves (online game
+  accounts and the tester list) directly; most other requests are handled by the services in section 3, and we will
+  help you with any request sent to the contact address below. The legal bases for processing are your consent (personalised ads) and our legitimate interest in providing and
   improving the Games.</p>
 
   <h2>7. Children</h2>
@@ -141,16 +328,52 @@
   <p>We may update this policy. The date at the top shows the latest version; important changes will be announced in the
   Games or on their store pages.</p>
 
-  <h2>10. Contact</h2>
+  <h2 id="website">10. This website</h2>
+  <p><strong>Analytics.</strong> This website uses Google Analytics and Microsoft Clarity to understand how it is used:
+  which pages are visited, for how long, what is clicked and scrolled, which site or ad campaign brought the visitor, and
+  the device, browser and approximate location (from the IP address). Clarity can replay a visit (mouse movement, clicks
+  and scrolling) with text you type hidden. In the EEA, the UK and Switzerland, these cookies are only set after you
+  click "Accept"; elsewhere you can turn them off with "Decline". You can change your choice at any time with
+  "Cookie settings" at the bottom of every page.
+  <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a>,
+  <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
+  <p><strong>Tester list.</strong> If you join the tester list, we store your email address, the game you signed up
+  for, the page and the ad campaign that brought you, and the date, in our Google Workspace (Google Sheets). We use it
+  only to invite you to test our games on Google Play and to tell you when a game launches. To let you install test
+  versions, we may add your address to our testers Google Group. We keep it until you ask us to remove it: email us and
+  we will delete it and remove you from the group. The legal basis is your consent.</p>
+
+  <h2>11. Contact</h2>
   <p>Tomato Games, Israel<br>Email: <a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a></p>
   </article>
 
-  <footer>
+<section class="block" id="join"><div class="wrap"><div class="join-card">
+    <div><h2>Play our games before anyone else</h2>
+      <p>Join the tester list and get invited to early versions on Google Play, plus a heads-up the day a new game launches.</p></div>
+    <form class="wishlist">
+        <label class="sr" for="email-2">Email address</label>
+        <div class="field"><input id="email-2" type="email" name="email" required maxlength="254" autocomplete="email"
+          placeholder="you@gmail.com"><button class="btn" type="submit">Join the list</button></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="game" value="">
+        <p class="fine">Use the Google account email you use on Google Play, so we can invite you to tests. No spam, leave any time.
+          <a href="/privacy-policy.html#website">Privacy</a></p>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+  </div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Tomato Games · Israel</span>
+  <nav>
     <a href="/privacy-policy.html">Privacy Policy</a>
     <a href="/terms.html">Terms of Service</a>
-    <span>Support: <a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a></span>
-    <span>© 2026 Tomato Games</span>
-  </footer>
-</main>
+    <a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a>
+    <button class="linkbtn" id="cookie-settings" type="button">Cookie settings</button>
+  </nav>
+</div></footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use cookies to count visits and see what gets clicked, so we can make this site better. <a href="/privacy-policy.html#website">Learn more</a></p>
+  <div><button class="btn ghost sm" type="button" data-consent="denied">Decline</button><button class="btn sm" type="button" data-consent="granted">Accept</button></div>
+</div>
 </body>
 </html>

@@ -15,6 +15,32 @@ This repository is the **studio website**, https://tomatotomatogames.com. It's b
 | AdMob account | publisher `pub-2119263671751122` | Add each new app inside the same account |
 | Google Workspace | `tomatotomatogames.com` | Mail, and verified domain ownership for Google Cloud consent screens |
 
+## Website analytics and tester list
+
+The IDs live in `_src/studio.json`. An empty value turns that feature off. Rebuild and push after changing them.
+
+**Google Analytics 4** (`ga4_id`, looks like `G-XXXXXXXXXX`): this shows visitors, sources and ad campaigns, time on page, countries and devices.
+analytics.google.com → Admin → Create property "tomatotomatogames.com" → Web stream → copy the Measurement ID.
+Every click on a link or button is sent as a `ui_click` event with a `label`. To see the labels in reports, go to Admin → Custom definitions and add the event parameter `label`. A tester sign-up is sent as `generate_lead`: mark it as a key event.
+
+**Microsoft Clarity** (`clarity_id`, 10 characters): this shows click heatmaps, scroll depth and session recordings.
+clarity.microsoft.com → New project → Settings → Setup → copy the project ID from the tracking code. You can also link it to GA4 there.
+
+**Ads:** tag every ad link with UTM parameters, for example
+`https://tomatotomatogames.com/fusion-masters/?utm_source=instagram&utm_medium=paid&utm_campaign=fm_launch`.
+GA4 reports these as the campaign, and each tester sign-up records them in the sheet.
+
+**Cookie banner:** visitors in the EEA, UK and Switzerland are tracked by GA only after they click Accept. Everyone else is tracked unless they click Decline. The privacy policy (section 10) describes this.
+
+**Tester list (email wishlist)** (`wishlist_endpoint`):
+1. Create a Google Sheet "Tomato Games testers" in the Workspace account → Extensions → Apps Script. Paste `_src/wishlist.gs`.
+2. Optional, to add sign-ups to the tester group automatically: set `TESTER_GROUP` to the group's address. Then, in the Apps Script editor, go to Services → add **Admin SDK API**. You must be a Workspace admin. In Google Groups, the group must allow external members, because testers use @gmail.com accounts. If you leave `TESTER_GROUP` empty, copy addresses from the sheet into the group by hand.
+3. Run `selfTest` once and approve the permissions. Check that a row appears, then delete it.
+4. Deploy → New deployment → Web app. Execute as: **Me**. Who has access: **Anyone**. Copy the `/exec` URL into `wishlist_endpoint`.
+5. Play Console → the game → Testing → Closed testing → Testers → add the Google Group. Everyone in the group can then install the test from the opt-in link.
+
+If you change the script later, use Deploy → Manage deployments → Edit → New version, so the URL stays the same.
+
 ## Per new game (checklist)
 
 **Website (5 minutes)**
