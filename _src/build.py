@@ -25,7 +25,7 @@ CSS = """
   @font-face { font-family: "Tilt Warp"; font-weight: 400; font-display: swap; src: url(/fonts/tilt-warp.woff2) format("woff2"); }
   :root { --bg: #fffaf5; --sky1: #fffaf4; --sky2: #ffe9da; --sky3: #ffd9c2; --card: #ffffff; --ink: #4a1610; --text: #3d2a27; --muted: #7a605b;
           --line: color-mix(in srgb, var(--ink) 14%, transparent); --accent: #e8462f; --accent-d: #a92a16; --accent2: #ff8a3d;
-          --accent-ink: #fff; --accent-text: #c4321c; --sun: #ffc93c; --leaf: #7ccf4a; --leaf-hi: #a6e872; --good: #1f9d55; --black: #1b0c0a;
+          --accent-ink: #fff; --accent-text: #c4321c; --sun: #ffc93c; --leaf: #8fd3f4; --leaf-hi: #c4ebff; --good: #1f9d55; --black: #1b0c0a;
           --shadow: 0 24px 50px -22px rgba(74,22,16,.45); }
   * { box-sizing: border-box; }
   html, body { overflow-x: clip; }
@@ -404,7 +404,7 @@ def home(s):
     chips = [t for t, _ in tall.get("features", [])][:3]
     bubbles = "".join(f'<span class="bubble b{i}">{e(c)}</span>' for i, c in enumerate(chips, 1))
     words = "".join(f"<b>{e(g['name'])}</b><small>{e(g['short'])}</small><i>✦</i>" for g in gs)
-    words += "<b>Made in Israel</b><small>by a tiny indie studio</small><i>✦</i><b>Free to play</b><small>on Android</small><i>✦</i>"
+    words += "<b>Indie made</b><small>by a tiny studio</small><i>✦</i><b>Free to play</b><small>on Android</small><i>✦</i>"
     rows = "\n".join(f"""  <div class="row">
     <div>
       <img class="icon" src="/{g['slug']}/icon.png" alt="" width="512" height="512">
@@ -418,7 +418,7 @@ def home(s):
     first, _, last = s["headline_end"].rpartition(" ")
     body = f"""<section class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Indie mobile games · made in {e(s['country'])}</span>
+    <span class="eyebrow">Indie mobile game studio</span>
     <h1>{e(s['headline_start'])} {e(first)} <span class="hl">{e(last)}</span></h1>
     <p class="lead">{e(s['tagline'])}</p>
     <div class="actions"><a class="btn" href="#join" data-track="hero: join">Join the testers</a><a class="btn ghost" href="#games">Explore our games</a></div>
