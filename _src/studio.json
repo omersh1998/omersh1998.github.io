@@ -11,7 +11,7 @@
   "wishlist_endpoint": "",
   "admob_publisher_ids": ["pub-2119263671751122"],
   "favicon_game": "evolution-race",
-  "policy_updated": "29 November 2026",
+  "policy_updated": "24 December 2026",
   "terms_updated": "24 November 2026",
 
   "games": [
@@ -59,6 +59,42 @@
         "7 worlds, from the pond to Neon City",
         "Grab the loot: coins, gems and genes",
         "Upgrade and evolve"
+      ]
+    },
+    {
+      "slug": "nearshot",
+      "name": "Nearshot",
+      "package": "com.nearshot.daily",
+      "status": "testing",
+      "own_privacy": true,
+      "short": "Five quick daily games. How close can you get?",
+      "description": "Five quick games a day that test your sense of time, color and distance, the same for everyone. You get one try at each, a score out of 500 and a new set tomorrow. Compare with friends and see who got closest.",
+      "features": [
+        [
+          "🎯 One set a day",
+          "Five games, one try each, about 90 seconds."
+        ],
+        [
+          "🔁 Ten games in rotation",
+          "Center, color, timing, rhythm and more, with twists on some days."
+        ],
+        [
+          "🏆 Friends and leaderboards",
+          "Swap friend codes and climb the daily and weekly boards."
+        ],
+        [
+          "🌍 8 languages",
+          "No ads and no sign-up."
+        ]
+      ],
+      "screenshots": [
+        "Tap the center",
+        "Rebuild the color",
+        "How full was the grid?",
+        "Follow the orbit",
+        "Your score out of 500",
+        "Race your friends",
+        "A new set every day"
       ]
     }
   ]

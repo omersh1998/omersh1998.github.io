@@ -444,12 +444,14 @@ def game_page(s, g):
     shots = "\n".join(f'    <figure><img src="/{slug}/shots/{i}.jpg" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>'
                       for i, cap in enumerate(g.get("screenshots", []), 1))
     feats = "\n".join(f"    <li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in g.get("features", []))
+    own_links = (f'<p class="fine-line"><a href="/{slug}/support.html">Support</a> · <a href="/{slug}/privacy.html">Privacy Policy</a></p>'
+                 if g.get("own_privacy") else "")
     body = f"""<section class="ghero"><div class="wrap">
   <img class="gbanner" src="/{slug}/banner.png" alt="" width="1024" height="500">
   <div class="ghead">
       <div class="gtitle"><img class="gicon" src="/{slug}/icon.png" alt="{e(g['name'])} app icon" width="512" height="512"><div><h1>{e(g['name'])}</h1>{pill(g)}</div></div>
       <p class="lead">{e(g['description'])}</p>
-      {store_badge(g)}
+      {store_badge(g)}{own_links}
     <div class="join-card" id="join">
       <div><h2>Get early access</h2><p>Be one of the first to play {e(g['name'])}. Join the tester list and we'll send you an invite.</p></div>
       {wishlist_form(s, g)}
@@ -477,8 +479,28 @@ def online_names(s):
     return ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in s["games"] if g.get("online"))
 
 
+def shared_policy_games(s):
+    """Games covered by the studio-wide policy and terms. "own_privacy" games have their own policy."""
+    return [g for g in s["games"] if not g.get("own_privacy")]
+
+
+def own_policy_note(s):
+    links = ", ".join(f'<a href="/{g["slug"]}/privacy.html">{e(g["name"])}</a>' for g in s["games"] if g.get("own_privacy"))
+    return f'<p>Some games have their own privacy policy, which applies instead of this one: {links}.</p>' if links else ""
+
+
+def extra_pages(s, g):
+    """/<slug>/privacy.html and /<slug>/support.html, from the text in _src/games/<slug>/."""
+    slug = g["slug"]
+    for kind, label in (("privacy", "Privacy Policy"), ("support", "Support")):
+        with open(os.path.join(SRC, "games", slug, kind + ".html"), encoding="utf-8") as f:
+            body = f'  <article class="policy wrap">\n{f.read()}  </article>\n'
+        write(f"{slug}/{kind}.html", page(f"{label} · {g['name']}", f"{label} for {g['name']}.", body, s,
+                                          icon=f"/{slug}/icon.png", path=f"/{slug}/{kind}.html", image=f"/{slug}/banner.png"))
+
+
 def privacy(s):
-    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in s["games"])
+    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in shared_policy_games(s))
     st, mail = e(s["studio"]), e(s["support_email"])
     online = online_names(s)
     no_account = ("The Games do not ask you to create an account and we do not ask for your name, email or phone number."
@@ -504,6 +526,7 @@ def privacy(s):
   <p>This policy applies to all mobile games published by <strong>{st}</strong> ("we", "us") on Google Play
   (each a "Game"), currently: {names}, and to this website (section 10). It explains what information the Games
   collect, how it is used and the choices you have. {no_account}</p>
+  {own_policy_note(s)}
 
   <h2>1. Information stored on your device</h2>
   <p>Your game progress (levels, coins, gems, upgrades, settings such as sound and vibration) is saved on your device.
@@ -603,7 +626,7 @@ def privacy(s):
 
 
 def terms(s):
-    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in s["games"])
+    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in shared_policy_games(s))
     st, mail = e(s["studio"]), e(s["support_email"])
     online = online_names(s)
     online_terms = "" if not online else (
@@ -701,6 +724,8 @@ def main():
     for g in s["games"]:
         slug = g["slug"]
         write(f"{slug}/index.html", game_page(s, g))
+        if g.get("own_privacy"):
+            extra_pages(s, g)
         src = os.path.join(SRC, "games", slug)
         dst = os.path.join(OUT, slug)
         for name in ("icon.png", "banner.png"):

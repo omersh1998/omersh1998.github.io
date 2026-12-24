@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Nearshot</title>
+<meta name="description" content="Privacy Policy for Nearshot.">
+<meta name="theme-color" content="#e8462f">
+<meta property="og:title" content="Privacy Policy · Nearshot">
+<meta property="og:description" content="Privacy Policy for Nearshot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomatotomatogames.com/nearshot/privacy.html">
+<meta property="og:image" content="https://tomatotomatogames.com/nearshot/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tomatotomatogames.com/nearshot/privacy.html">
+<link rel="icon" href="/nearshot/icon.png">
+<link rel="preload" href="/fonts/tilt-warp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Red Hat Display"; font-weight: 400 800; font-display: swap; src: url(/fonts/red-hat-display.woff2) format("woff2"); }
+  @font-face { font-family: "Tilt Warp"; font-weight: 400; font-display: swap; src: url(/fonts/tilt-warp.woff2) format("woff2"); }
+  :root { --bg: #fffaf5; --sky1: #fffaf4; --sky2: #ffe9da; --sky3: #ffd9c2; --card: #ffffff; --ink: #4a1610; --text: #3d2a27; --muted: #7a605b;
+          --line: color-mix(in srgb, var(--ink) 14%, transparent); --accent: #e8462f; --accent-d: #a92a16; --accent2: #ff8a3d;
+          --accent-ink: #fff; --accent-text: #c4321c; --sun: #ffc93c; --leaf: #8fd3f4; --leaf-hi: #c4ebff; --good: #1f9d55; --black: #1b0c0a;
+          --shadow: 0 24px 50px -22px rgba(74,22,16,.45); }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Red Hat Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .brand, .ribbon b { font-family: "Tilt Warp", "Red Hat Display", system-ui, sans-serif; font-weight: 400; color: var(--ink);
+                                  letter-spacing: -.015em; line-height: 1.04; }
+  a { color: var(--accent-text); }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dots { background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1.3px, transparent 1.6px); background-size: 24px 24px; }
+
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--sky1) 78%, transparent);
+         backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 26px; color: var(--ink); text-decoration: none; }
+  .brand em { font-style: normal; color: var(--accent); }
+  .logo { font-size: 30px; line-height: 1; filter: drop-shadow(0 3px 0 rgba(74,22,16,.25)); }
+  .nav nav { display: flex; align-items: center; gap: 30px; }
+  .nav nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; }
+  .nav nav a:not(.btn):hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav nav a:not(.btn) { display: none; } .brand { font-size: 20px; } .logo { font-size: 24px; } .nav .wrap { height: 64px; } .nav .btn.sm { padding: 9px 12px; font-size: 12px; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; font: inherit;
+         font-weight: 800; color: var(--accent-ink); background: var(--accent); padding: 15px 26px; border-radius: 16px; text-decoration: none;
+         white-space: nowrap; box-shadow: 0 6px 0 var(--accent-d), 0 18px 40px -12px rgba(232,70,47,.55); transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--accent-d), 0 22px 40px -12px rgba(232,70,47,.6); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--accent-d); }
+  .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+  .btn.sm { padding: 11px 18px; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; border-radius: 14px;
+            box-shadow: 0 4px 0 var(--accent-d); }
+  .btn.sm:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-d); }
+  .btn.ghost { background: var(--card); color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset, 0 5px 0 var(--ink); }
+  .btn.ghost:active { box-shadow: 0 0 0 2px var(--ink) inset, 0 1px 0 var(--ink); }
+  .btn.store { background: var(--black); box-shadow: 0 6px 0 #000, 0 18px 40px -12px rgba(74,22,16,.5); padding: 11px 24px 11px 20px;
+               text-align: left; line-height: 1.1; font-size: 22px; letter-spacing: -.01em; }
+  .btn.store small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+  .btn.store svg { width: 26px; height: 26px; flex: none; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--card);
+             border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); padding: 7px 16px; border-radius: 999px; margin-bottom: 26px; }
+  .eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(232,70,47,.25);
+                     animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(232,70,47,0); } }
+  .hl { color: var(--accent); white-space: nowrap; padding-bottom: .12em;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 Q50 3 100 8 T197 6' fill='none' stroke='%23ffc93c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% .28em no-repeat; }
+
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 56px 0 150px; margin-top: -76px; padding-top: 140px;
+          background: linear-gradient(var(--sky1) 0, var(--sky2) 60%, var(--sky3) 100%); }
+  .hero::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 160px; right: 4%; top: 120px; border-radius: 999px; background: #fff;
+                  opacity: .7; box-shadow: -180px 260px 0 -30px #fff, 120px 80px 0 -50px #fff; filter: blur(2px); }
+  .hero .wrap { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 72px); margin: 0 0 22px; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 32em; margin: 0 0 32px; }
+  .actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .fine-line { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+  @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+  .stage { position: relative; display: grid; place-items: center; min-height: 540px; }
+  .phone { width: min(270px, 70vw); background: var(--black); padding: 10px; border-radius: 44px; box-shadow: var(--shadow), 0 0 0 2px #3a2522 inset;
+           position: relative; }
+  .phone::before { content: ""; position: absolute; top: 20px; left: 50%; translate: -50%; width: 32%; height: 22px; border-radius: 99px; background: var(--black); z-index: 1; }
+  .phone img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 34px; }
+  .stage .phone { transform: rotate(4deg); }
+  .bubble { position: absolute; z-index: 2; background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; padding: 11px 16px;
+            border-radius: 18px; box-shadow: 0 0 0 2px var(--ink) inset, 0 5px 0 var(--ink); max-width: 230px; line-height: 1.3;
+            animation: bob 5s ease-in-out infinite; }
+  .bubble.b1 { top: 12%; left: -2%; } .bubble.b2 { bottom: 26%; right: -4%; background: var(--sun); animation-delay: -2.5s; }
+  .bubble.b3 { top: 48%; left: 0; background: var(--accent); color: #fff; box-shadow: 0 5px 0 var(--accent-d); animation-delay: -1.2s; }
+  .sticker { position: absolute; z-index: 2; width: 110px; border-radius: 28px; border: 5px solid #fff; box-shadow: var(--shadow);
+             bottom: 2%; left: 8%; rotate: -10deg; animation: bob 4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding-bottom: 130px; } .stage { min-height: 0; padding: 20px 0 30px; width: min(100%, 440px); margin: 0 auto; } }
+  @media (max-width: 520px) { .bubble { font-size: 13px; max-width: 170px; padding: 8px 12px; } .bubble.b1 { left: 0; } .bubble.b2 { right: 0; }
+                              .bubble.b3 { left: 0; } .sticker { width: 80px; left: 2%; } .hero { padding-top: 110px; } }
+
+  .hill { position: relative; z-index: 3; height: 120px; margin-top: -110px; background: var(--leaf);
+          border-radius: 60% 60% 0 0 / 100% 100% 0 0; box-shadow: inset 0 12px 0 var(--leaf-hi); width: 130%; margin-left: -15%; }
+  .ribbon { position: relative; z-index: 4; background: var(--accent); color: #fff; transform: rotate(-2deg); margin: -64px -30px 0;
+            padding: 16px 0; overflow: hidden; box-shadow: 0 6px 0 var(--accent-d); }
+  .ribbon .track { display: flex; align-items: baseline; gap: 26px; width: max-content; animation: marquee 50s linear infinite; white-space: nowrap; }
+  .ribbon b { color: #fff; font-size: 26px; }
+  .ribbon small { font-size: 14px; opacity: .9; }
+  .ribbon i { color: var(--sun); font-style: normal; font-size: 18px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .block { padding: 90px 0; }
+  .head { margin-bottom: 40px; }
+  .head.center { text-align: center; max-width: 760px; margin: 0 auto 64px; }
+  .head h2 { font-size: clamp(34px, 5vw, 52px); margin: 0; }
+  .head p { margin: 14px 0 0; color: var(--muted); font-size: 19px; }
+  .num { display: block; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .row + .row { margin-top: 110px; }
+  .row:nth-child(even) .media { order: -1; }
+  .row h3 { font-size: clamp(32px, 4.2vw, 46px); margin: 0 0 14px; }
+  .row p { color: var(--muted); font-size: 18px; margin: 0 0 20px; max-width: 30em; }
+  .row .icon { width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 5px 0 var(--line); margin-bottom: 18px; display: block; }
+  .media { position: relative; display: grid; place-items: center; }
+  .media .phone { transform: rotate(-3deg); }
+  .row:nth-child(even) .media .phone { transform: rotate(3deg); }
+  .media .blob { position: absolute; inset: 8% 10%; border-radius: 50%; background: radial-gradient(circle, var(--sky3), transparent 70%); z-index: -1; }
+  .tablet { background: var(--black); padding: 10px; border-radius: 30px; box-shadow: var(--shadow); width: 100%; transform: rotate(-2deg); }
+  .tablet img { display: block; width: 100%; border-radius: 22px; }
+  @media (max-width: 820px) { .row { grid-template-columns: 1fr; gap: 36px; } .row:nth-child(even) .media { order: 0; } .row + .row { margin-top: 80px; } }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+          background: var(--card); box-shadow: 0 0 0 2px var(--line) inset; color: var(--ink); margin: 0 10px 20px 0; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); }
+  .pill.live::before { background: var(--good); }
+
+  .join-card { position: relative; overflow: hidden; border-radius: 40px; padding: clamp(32px, 6vw, 72px); display: grid;
+               grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; color: #ffeee6;
+               background: radial-gradient(50% 80% at 100% 0%, rgba(255,138,61,.5), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgba(232,70,47,.55), transparent 70%), #4a1610; }
+  .join-card::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                      background-image: radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.6px); background-size: 24px 24px; }
+  .join-card > * { position: relative; z-index: 1; }
+  .join-card h2 { font-size: clamp(32px, 4.6vw, 50px); margin: 0 0 14px; color: #fff; }
+  .join-card h2 .hl { color: var(--sun); }
+  .join-card p { margin: 0; opacity: .85; font-size: 18px; }
+  @media (max-width: 760px) { .join-card { grid-template-columns: 1fr; border-radius: 30px; } }
+  .wishlist { position: relative; }
+  .wishlist .field { display: flex; gap: 6px; background: #fff; padding: 7px; border-radius: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .wishlist .field:focus-within { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .wishlist input[type=email] { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 10px 12px; color: var(--black); outline: none; }
+  .wishlist .btn { box-shadow: 0 4px 0 var(--accent-d); padding: 13px 22px; }
+  @media (max-width: 420px) { .wishlist .field { flex-direction: column; } }
+  .wishlist .fine { font-size: 13px; opacity: .75; margin: 14px 0 0; }
+  .wishlist .fine a { color: inherit; }
+  .wishlist .msg { min-height: 1.4em; margin: 8px 0 0; font-weight: 700; }
+  .wishlist.done .field, .wishlist.done .fine { display: none; }
+  .wishlist.done .msg { font-size: 18px; }
+  .hp { position: absolute; left: -9999px; }
+
+  .ghero { position: relative; isolation: isolate; margin-top: -76px; padding: 130px 0 70px;
+           background: linear-gradient(var(--sky1) 0, var(--sky2) 70%, var(--bg) 100%); }
+  .ghero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
+  .gbanner { grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 30px; display: block;
+             border: 8px solid #fff; box-shadow: var(--shadow); transform: rotate(2deg); }
+  .ghead { grid-column: 1; grid-row: 1; }
+  .gtitle { display: flex; gap: 18px; align-items: center; }
+  .gicon { width: 96px; height: 96px; border-radius: 26px; border: 4px solid #fff; box-shadow: 0 5px 0 var(--line); background: var(--card); flex: none; rotate: -4deg; }
+  .gtitle h1 { font-size: clamp(38px, 5.4vw, 60px); margin: 0 0 8px; }
+  .gtitle .pill { margin-bottom: 0; }
+  .ghead .lead { margin: 22px 0 26px; }
+  .ghead .join-card { grid-template-columns: 1fr; gap: 16px; padding: 30px; border-radius: 30px; margin-top: 30px; }
+  .ghead .join-card h2 { font-size: 30px; margin: 0 0 6px; }
+  .ghead .join-card p { font-size: 16px; }
+  @media (max-width: 900px) { .ghero .wrap { grid-template-columns: 1fr; gap: 30px; } .gbanner, .ghead { grid-column: 1; grid-row: auto; } .gbanner { transform: none; }
+                              .ghero { padding-top: 100px; } }
+
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 62%); gap: 22px; overflow-x: auto;
+           scroll-snap-type: x mandatory; padding: 6px 4px 18px; }
+  .shots figure { margin: 0; scroll-snap-align: start; }
+  .shots img { width: 100%; display: block; background: var(--black); border: 9px solid var(--black); border-radius: 34px; box-shadow: var(--shadow); }
+  .shots figcaption { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 12px; text-align: center; }
+  @media (min-width: 760px) { .shots { grid-auto-columns: calc((100% - 66px) / 4); } }
+  .shots.wide { grid-auto-columns: minmax(270px, 88%); }
+  .shots.wide img { border-radius: 26px; }
+  @media (min-width: 760px) { .shots.wide { grid-auto-columns: calc((100% - 22px) / 2); } }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; padding: 0; list-style: none; margin: 0; }
+  .features li { background: var(--card); border-radius: 26px; padding: 26px; box-shadow: 0 0 0 2px var(--line) inset, 0 6px 0 var(--line); }
+  .features b { display: block; font-family: "Tilt Warp", sans-serif; font-weight: 400; color: var(--ink); font-size: 22px; margin-bottom: 8px; line-height: 1.15; }
+  .features span { color: var(--muted); font-size: 16px; }
+
+  .policy { max-width: 800px; padding-top: 50px; padding-bottom: 20px; }
+  .policy h1 { font-size: clamp(38px, 6vw, 56px); margin: 0 0 10px; }
+  .policy h2 { font-size: 26px; margin: 40px 0 10px; }
+  .policy p, .policy li { overflow-wrap: anywhere; }
+
+  .foot { margin-top: 40px; padding: 40px 0 60px; color: var(--muted); font-size: 15px; border-top: 2px solid var(--line); }
+  .foot .wrap { display: flex; gap: 18px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .foot .brand { font-size: 22px; }
+  .foot nav { display: flex; gap: 18px 24px; flex-wrap: wrap; align-items: center; }
+  .foot nav a, .linkbtn { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .foot nav a:hover, .linkbtn:hover { color: var(--accent); }
+  .foot .copy { flex-basis: 100%; font-size: 13px; }
+  .linkbtn { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; }
+
+  .consent { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: 16px; max-width: 580px; margin: 0 auto; display: flex; gap: 14px;
+             align-items: center; flex-wrap: wrap; justify-content: flex-end; background: var(--card); border-radius: 22px; padding: 16px 18px;
+             box-shadow: 0 0 0 2px var(--ink) inset, 0 6px 0 var(--ink); font-size: 14px; }
+  .consent p { margin: 0; flex: 1 1 260px; }
+  .consent div { display: flex; gap: 10px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
+</style>
+<script>
+var CFG = {"ga4": "G-VJBXWN7D9V", "clarity": "", "wishlist": ""};
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+var consent = localStorage.getItem("consent");
+// EEA, UK and Switzerland: no analytics cookies until the visitor accepts. Elsewhere: on unless they decline.
+var EEA = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+var denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" };
+gtag("consent", "default", Object.assign({}, denied, { region: EEA }));
+gtag("consent", "default", Object.assign({}, denied, { analytics_storage: "granted" }));
+if (consent) gtag("consent", "update", { analytics_storage: consent });
+if (CFG.ga4) {
+  gtag("js", new Date()); gtag("config", CFG.ga4);
+  var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4; document.head.appendChild(g);
+}
+if (CFG.clarity) {
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CFG.clarity);
+  if (consent) clarity("consentv2", { ad_Storage: "denied", analytics_Storage: consent });
+}
+function setConsent(v) {
+  localStorage.setItem("consent", v);
+  gtag("consent", "update", { analytics_storage: v });
+  if (window.clarity) clarity("consentv2", { ad_Storage: "denied", analytics_Storage: v });
+  document.getElementById("consent").hidden = true;
+}
+
+// Remember which ad brought the visitor, so a sign-up on another page still records it.
+var q = new URLSearchParams(location.search), utm = {};
+["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
+if (Object.keys(utm).length) sessionStorage.setItem("utm", JSON.stringify(utm));
+
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("consent");
+  if (!consent && (CFG.ga4 || CFG.clarity)) box.hidden = false;
+  document.querySelectorAll("[data-consent]").forEach(function (b) { b.onclick = function () { setConsent(b.dataset.consent); }; });
+  var open = document.getElementById("cookie-settings");
+  if (open) open.onclick = function () { box.hidden = false; };
+
+  // Every link and button click becomes a "ui_click" event with its label.
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest("a, button");
+    if (el) gtag("event", "ui_click", { label: (el.dataset.track || el.textContent).trim().slice(0, 80), link_url: el.href || "" });
+  });
+
+  document.querySelectorAll("form.wishlist").forEach(function (f) {
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var msg = f.querySelector(".msg"), btn = f.querySelector("button");
+      if (!CFG.wishlist) { msg.textContent = "Sign-ups open very soon. Please check back!"; return; }
+      var data = new URLSearchParams(new FormData(f));
+      var u = JSON.parse(sessionStorage.getItem("utm") || "{}");
+      Object.keys(u).forEach(function (k) { data.set(k, u[k]); });
+      data.set("page", location.pathname);
+      btn.disabled = true; msg.textContent = "Joining…";
+      fetch(CFG.wishlist, { method: "POST", body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || "failed");
+          f.classList.add("done");
+          msg.textContent = "🎉 You're on the list! We'll email you when there's something to play.";
+          gtag("event", "generate_lead", { game: data.get("game") || "studio" });
+          if (window.clarity) clarity("event", "wishlist_signup");
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          msg.textContent = err.message === "invalid" ? "That email address doesn't look right. Please check it."
+                                                      : "Something went wrong on our side. Please try again in a moment.";
+        });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">🍅</span><span>Tomato <em>Games</em></span></a>
+  <nav><a href="/#games">Games</a><a href="/#join">Testers</a><a href="mailto:support@tomatotomatogames.com">Contact</a><a class="btn sm" href="#join" data-track="nav: join">Join the testers</a></nav>
+</div></header>
+<main>
+  <article class="policy wrap">
+<h1>Nearshot Privacy Policy</h1>
+<p class="muted">Tomato Games, Israel</p>
+<p class="muted">Privacy Policy · Last updated: 24 December 2026</p>
+
+<p>This policy covers the Nearshot app. For this website, see <a href="/privacy-policy.html#website">section 10 of the website policy</a>.</p>
+
+<p>Nearshot is a daily perception game. We collect as little as possible: no email, no phone number, no location, no contacts, no advertising IDs, and no analytics or tracking.</p>
+
+<h2>What stays on your phone</h2>
+<p>Your daily results, scores, streak and stats are saved on your device. Deleting the app deletes them. To pick a language, the app reads your phone’s language, region and time zone settings. Your language choice is saved on your phone, and none of this is sent to us.</p>
+
+<h2>What we store on our server</h2>
+<p>To run the leaderboards, the app creates an anonymous player ID when you first open it. We store:</p>
+<ul>
+  <li>your anonymous player ID (a random number, not linked to your name, email or device);</li>
+  <li>the display name shown on leaderboards (one is made up for you; you can change it);</li>
+  <li>your daily game scores and the dates you played;</li>
+  <li>your friend code and the list of friends you added by code;</li>
+  <li>reports: if you report a player, or another player reports you, we store who reported whom, the reason, the name that was reported and the date.</li>
+</ul>
+<p>Your display name, scores and rank are visible to other players on the leaderboards. Friends you add can see your results on the friends board. Names are checked against a list of blocked words, and a name that several players report is hidden from others. We never tell a player who reported them.</p>
+
+<h2>Who processes the data</h2>
+<p>The leaderboard data is hosted by <a href="https://supabase.com/privacy">Supabase</a>, our database provider. Like any online service, it receives your IP address and basic device or browser information when the app connects, and keeps them in its sign-in records and technical logs. We do not use them to identify or track you. We do not sell your data or share it with anyone else, and we do not use it for advertising.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep leaderboard data while the game runs, so weekly and streak boards work. You can delete it at any time (below).</p>
+
+<h2>Deleting your data</h2>
+<p>In the app, open the leaderboard and tap “Delete my account”. This removes your player ID, name, scores, friend links and reports from our server right away.</p>
+<p>You can also email <a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a> with the subject “Delete my Nearshot data” and include your friend code (Leaderboard → Friends). We delete the same data within 30 days.</p>
+
+<h2>Children</h2>
+<p>Nearshot is not directed at children under 13, and we do not knowingly collect personal information from them. We collect no contact details from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will update this page and the date above.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a></p>
+  </article>
+
+<section class="block" id="join"><div class="wrap"><div class="join-card">
+    <div><h2>Play our games <span class="hl">before anyone</span> else.</h2>
+      <p>Join the tester list and get invited to early versions on Google Play, plus a heads-up the day a new game launches.</p></div>
+    <form class="wishlist">
+        <label class="sr" for="email-10">Email address</label>
+        <div class="field"><input id="email-10" type="email" name="email" required maxlength="254" autocomplete="email"
+          placeholder="you@gmail.com"><button class="btn" type="submit">Join the list</button></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="game" value="">
+        <p class="fine">Use the Google account email you use on Google Play, so we can invite you to tests. No spam, leave any time.
+          <a href="/privacy-policy.html#website">Privacy</a></p>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+  </div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">🍅</span><span>Tomato <em>Games</em></span></a>
+  <nav>
+    <a href="/privacy-policy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="mailto:support@tomatotomatogames.com">support@tomatotomatogames.com</a>
+    <button class="linkbtn" id="cookie-settings" type="button">Cookie settings</button>
+  </nav>
+  <span class="copy">© 2026 Tomato Games · Israel · Made with love (and tomatoes) for players everywhere.</span>
+</div></footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use cookies to count visits and see what gets clicked, so we can make this site better. <a href="/privacy-policy.html#website">Learn more</a></p>
+  <div><button class="btn ghost sm" type="button" data-consent="denied">Decline</button><button class="btn sm" type="button" data-consent="granted">Accept</button></div>
+</div>
+</body>
+</html>
