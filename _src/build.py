@@ -412,7 +412,7 @@ def play_buttons(g):
     if not g.get("app_store_id"):
         return f'<div class="actions"><a class="btn" href="{url}" data-track="play in browser">Play now</a>{badge}</div>'
     return (f'<div class="actions"><a class="btn not-iphone" href="{url}" data-track="play in browser">Play now</a>{badge}</div>'
-            f'<p class="fine-line on-iphone"><a href="{url}" data-track="play in browser (iphone)">Or play in your browser</a></p>')
+            f'<p class="fine-line on-iphone"><a href="{url}?web" data-track="play in browser (iphone)">Or play in your browser</a></p>')
 
 
 def status_text(g):
