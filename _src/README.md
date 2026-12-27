@@ -47,7 +47,7 @@ If you change the script later, use Deploy → Manage deployments → Edit → N
 - A game with no ads or different data handling: set `"own_privacy": true` and add `privacy.html` and `support.html` (the text only) in `_src/games/<slug>/`. It is then left out of the shared privacy policy and terms.
 1. Add an entry to `games` in `_src/studio.json` (slug, name, package, status, texts, features, screenshot captions).
 2. Put `icon.png` (512×512), `banner.png` (1024×500) and `shots/1.jpg…N.jpg` (540×960) in `_src/games/<slug>/`.
-   Optional: `"online": true` for a game that keeps accounts on our own server (the privacy policy and terms then say so), `"shots_wide": true` for landscape screenshots, `"credit"` for a line under the features.
+   Optional: `"online": true` for a game that keeps accounts on our own server (the privacy policy and terms then say so), `"shots_wide": true` for landscape screenshots, `"credit"` for a line under the features. `"ios_name"` for a game with another name on the App Store: the site then says "On iPhone, this game is called …" (Fusion Masters is "Fusion Monsters" on iOS).
 3. Run `python _src/build.py`, then commit and push. The privacy policy and the home page pick up the new game by themselves.
 4. When the game is public on Google Play, set its `"status"` to `"live"`. The page then shows a "Get it on Google Play" link.
 

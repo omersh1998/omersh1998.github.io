@@ -11,13 +11,14 @@
   "wishlist_endpoint": "",
   "admob_publisher_ids": ["pub-2119263671751122"],
   "favicon_game": "evolution-race",
-  "policy_updated": "24 December 2026",
-  "terms_updated": "24 November 2026",
+  "policy_updated": "27 December 2026",
+  "terms_updated": "27 December 2026",
 
   "games": [
     {
       "slug": "fusion-masters",
       "name": "Fusion Masters",
+      "ios_name": "Fusion Monsters",
       "package": "com.fm.fusionmasters",
       "status": "testing",
       "online": true,

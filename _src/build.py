@@ -397,6 +397,16 @@ def device(g):
     return f'<div class="{kind}"><img src="{src}" alt="{e(g["name"])} gameplay" loading="lazy"></div>'
 
 
+def ios_note(g):
+    """One line for a game that has another name on the App Store ("ios_name" in studio.json)."""
+    return f'<p class="fine">On iPhone, this game is called <strong>{e(g["ios_name"])}</strong>.</p>' if g.get("ios_name") else ""
+
+
+def policy_name(g):
+    ios = f' (called "{e(g["ios_name"])}" on iPhone)' if g.get("ios_name") else ""
+    return f'<a href="/{g["slug"]}/">{e(g["name"])}</a>{ios}'
+
+
 def home(s):
     gs = s["games"]
     tall = next((g for g in gs if g.get("screenshots") and not g.get("shots_wide")), gs[0])
@@ -410,7 +420,7 @@ def home(s):
       <img class="icon" src="/{g['slug']}/icon.png" alt="" width="512" height="512">
       <span class="num">{i:02d} · {"Out now" if g.get("status") == "live" else "In testing"}</span>
       <h3>{e(g['name'])}</h3>
-      <p>{e(g['description'])}</p>
+      <p>{e(g['description'])}</p>{ios_note(g)}
       <div class="actions"><a class="btn" href="/{g['slug']}/">See the game</a>{store_badge(g)}</div>
     </div>
     <div class="media"><span class="blob"></span>{device(g)}</div>
@@ -450,7 +460,7 @@ def game_page(s, g):
   <img class="gbanner" src="/{slug}/banner.png" alt="" width="1024" height="500">
   <div class="ghead">
       <div class="gtitle"><img class="gicon" src="/{slug}/icon.png" alt="{e(g['name'])} app icon" width="512" height="512"><div><h1>{e(g['name'])}</h1>{pill(g)}</div></div>
-      <p class="lead">{e(g['description'])}</p>
+      <p class="lead">{e(g['description'])}</p>{ios_note(g)}
       {store_badge(g)}{own_links}
     <div class="join-card" id="join">
       <div><h2>Get early access</h2><p>Be one of the first to play {e(g['name'])}. Join the tester list and we'll send you an invite.</p></div>
@@ -500,7 +510,7 @@ def extra_pages(s, g):
 
 
 def privacy(s):
-    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in shared_policy_games(s))
+    names = ", ".join(policy_name(g) for g in shared_policy_games(s))
     st, mail = e(s["studio"]), e(s["support_email"])
     online = online_names(s)
     no_account = ("The Games do not ask you to create an account and we do not ask for your name, email or phone number."
@@ -523,7 +533,7 @@ def privacy(s):
   <h1>Privacy Policy</h1>
   <p class="muted">{st} &middot; Last updated: {e(s['policy_updated'])}</p>
 
-  <p>This policy applies to all mobile games published by <strong>{st}</strong> ("we", "us") on Google Play
+  <p>This policy applies to all mobile games published by <strong>{st}</strong> ("we", "us") on Google Play and the App Store
   (each a "Game"), currently: {names}, and to this website (section 10). It explains what information the Games
   collect, how it is used and the choices you have. {no_account}</p>
   {own_policy_note(s)}
@@ -626,7 +636,7 @@ def privacy(s):
 
 
 def terms(s):
-    names = ", ".join(f'<a href="/{g["slug"]}/">{e(g["name"])}</a>' for g in shared_policy_games(s))
+    names = ", ".join(policy_name(g) for g in shared_policy_games(s))
     st, mail = e(s["studio"]), e(s["support_email"])
     online = online_names(s)
     online_terms = "" if not online else (
@@ -636,7 +646,7 @@ def terms(s):
   <h1>Terms of Service</h1>
   <p class="muted">{st} &middot; Last updated: {e(s.get('terms_updated', s['policy_updated']))}</p>
 
-  <p>These terms apply to all mobile games published by <strong>{st}</strong> ("we", "us") on Google Play (each a
+  <p>These terms apply to all mobile games published by <strong>{st}</strong> ("we", "us") on Google Play and the App Store (each a
   "Game"), currently: {names}. By downloading or playing a Game you agree to these terms. If you do not agree, please do
   not use the Game. Our <a href="/privacy-policy.html">Privacy Policy</a> explains how information is handled.</p>
 
