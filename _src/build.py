@@ -353,6 +353,9 @@ def brand(s):
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2a1.6 1.6 0 0 1-.6-1.3V3.1c0-.5.2-1 .6-1.3z"/><path fill="#fbbc04" d="m16.8 8.6 3.5 2c1 .6 1 2.2 0 2.8l-3.5 2L13.4 12z"/><path fill="#ea4335" d="M13.4 12 3.6 22.2c.5.4 1.2.5 1.9.1l11.3-6.9z"/><path fill="#4285f4" d="M3.6 1.8c.5-.4 1.2-.5 1.9-.1l11.3 6.9L13.4 12z"/></svg>'
 
 
+APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.65-.17-3.23.97-4.07.97-.84 0-2.13-.95-3.5-.92-1.8.03-3.47 1.05-4.4 2.66-1.88 3.26-.48 8.08 1.35 10.72.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87s2.09.87 3.51.84c1.45-.02 2.37-1.32 3.25-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.02-2.83-1.09-2.86-4.28zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.05-2.36.71-3.12 1.6-.69.8-1.29 2.07-1.13 3.29 1.19.09 2.4-.6 3.15-1.49z"/></svg>'
+
+
 _form_ids = iter(range(1, 1000))
 
 
@@ -380,13 +383,27 @@ def join_section(s, sid="join"):
 
 
 def store_badge(g):
+    """Store buttons: the App Store if the game has an "app_store_id", Google Play if its status is "live"."""
+    ios = ""
+    if g.get("app_store_id"):
+        ios = (f'<a class="btn store" href="https://apps.apple.com/app/id{g["app_store_id"]}" data-track="download on the app store">'
+               f'{APPLE_SVG}<span><small>Download on the</small>App Store</span></a>')
     if g.get("status") == "live":
         url = "https://play.google.com/store/apps/details?id=" + g["package"]
-        return f'<a class="btn store" href="{url}" data-track="get it on google play">{PLAY_SVG}<span><small>GET IT ON</small>Google Play</span></a>'
-    return ""
+        return ios + f'<a class="btn store" href="{url}" data-track="get it on google play">{PLAY_SVG}<span><small>GET IT ON</small>Google Play</span></a>'
+    return ios
+
+
+def status_text(g):
+    if g.get("app_store_id"):
+        return "Out now" if g.get("status") == "live" else "Out now on iPhone"
+    return "Out now" if g.get("status") == "live" else "In testing"
 
 
 def pill(g):
+    if g.get("app_store_id"):
+        android = "" if g.get("status") == "live" else " · Android coming soon"
+        return f'<span class="pill live">{status_text(g)}{android}</span>'
     return '<span class="pill live">Out now on Google Play</span>' if g.get("status") == "live" else '<span class="pill">In testing · coming soon</span>'
 
 
@@ -418,7 +435,7 @@ def home(s):
     rows = "\n".join(f"""  <div class="row">
     <div>
       <img class="icon" src="/{g['slug']}/icon.png" alt="" width="512" height="512">
-      <span class="num">{i:02d} · {"Out now" if g.get("status") == "live" else "In testing"}</span>
+      <span class="num">{i:02d} · {status_text(g)}</span>
       <h3>{e(g['name'])}</h3>
       <p>{e(g['description'])}</p>{ios_note(g)}
       <div class="actions"><a class="btn" href="/{g['slug']}/">See the game</a>{store_badge(g)}</div>
@@ -461,9 +478,9 @@ def game_page(s, g):
   <div class="ghead">
       <div class="gtitle"><img class="gicon" src="/{slug}/icon.png" alt="{e(g['name'])} app icon" width="512" height="512"><div><h1>{e(g['name'])}</h1>{pill(g)}</div></div>
       <p class="lead">{e(g['description'])}</p>{ios_note(g)}
-      {store_badge(g)}{own_links}
+      {f'<div class="actions">{store_badge(g)}</div>' if store_badge(g) else ""}{own_links}
     <div class="join-card" id="join">
-      <div><h2>Get early access</h2><p>Be one of the first to play {e(g['name'])}. Join the tester list and we'll send you an invite.</p></div>
+      <div><h2>{"On Android? " if g.get("app_store_id") else ""}Get early access</h2><p>Be one of the first to play {e(g['name'])}{" on Android" if g.get("app_store_id") else ""}. Join the tester list and we'll send you an invite.</p></div>
       {wishlist_form(s, g)}
     </div>
   </div>
