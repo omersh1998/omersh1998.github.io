@@ -88,6 +88,9 @@ CSS = """
   .actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .fine-line { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
   @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+  .on-iphone { display: none; }
+  .is-iphone .on-iphone { display: block; }
+  .is-iphone .not-iphone, .is-android .ghead .appstore { display: none; }
   .stage { position: relative; display: grid; place-items: center; min-height: 540px; }
   .phone { width: min(270px, 70vw); background: var(--black); padding: 10px; border-radius: 44px; box-shadow: var(--shadow), 0 0 0 2px #3a2522 inset;
            position: relative; }
@@ -293,9 +296,16 @@ document.addEventListener("DOMContentLoaded", function () {
 e = html.escape
 
 
-def page(title, desc, body, s, icon="/favicon.png", path="/", image=None, join_id="join"):
+# Marks iPhones and Android phones on <html> before the page is drawn, so the right play button shows at once.
+# iPads say they are Macs, so they get the web game.
+DEVICE_SCRIPT = ('<script>(function(u,c){if(/iPhone|iPod/.test(u))c.add("is-iphone");else if(/Android/.test(u))c.add("is-android")})'
+                 '(navigator.userAgent,document.documentElement.classList)</script>\n')
+
+
+def page(title, desc, body, s, icon="/favicon.png", path="/", image=None, join_id="join", app_store_id=None):
     cfg = json.dumps({"ga4": s.get("ga4_id", ""), "clarity": s.get("clarity_id", ""), "wishlist": s.get("wishlist_endpoint", "")}).replace("</", "<\\/")
     mail = e(s["support_email"])
+    app_banner = f'<meta name="apple-itunes-app" content="app-id={app_store_id}">\n' if app_store_id else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -315,7 +325,7 @@ def page(title, desc, body, s, icon="/favicon.png", path="/", image=None, join_i
 <link rel="preload" href="/fonts/tilt-warp.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
-<script>{SCRIPT.replace("__CFG__", cfg)}</script>
+{DEVICE_SCRIPT}{app_banner}<script>{SCRIPT.replace("__CFG__", cfg)}</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -386,12 +396,23 @@ def store_badge(g):
     """Store buttons: the App Store if the game has an "app_store_id", Google Play if its status is "live"."""
     ios = ""
     if g.get("app_store_id"):
-        ios = (f'<a class="btn store" href="https://apps.apple.com/app/id{g["app_store_id"]}" data-track="download on the app store">'
+        ios = (f'<a class="btn store appstore" href="https://apps.apple.com/app/id{g["app_store_id"]}" data-track="download on the app store">'
                f'{APPLE_SVG}<span><small>Download on the</small>App Store</span></a>')
     if g.get("status") == "live":
         url = "https://play.google.com/store/apps/details?id=" + g["package"]
         return ios + f'<a class="btn store" href="{url}" data-track="get it on google play">{PLAY_SVG}<span><small>GET IT ON</small>Google Play</span></a>'
     return ios
+
+
+def play_buttons(g):
+    """Game page buttons. With a "web_url": iPhones get the App Store first and a small browser link, others "Play now"."""
+    badge, url = store_badge(g), g.get("web_url")
+    if not url:
+        return f'<div class="actions">{badge}</div>' if badge else ""
+    if not g.get("app_store_id"):
+        return f'<div class="actions"><a class="btn" href="{url}" data-track="play in browser">Play now</a>{badge}</div>'
+    return (f'<div class="actions"><a class="btn not-iphone" href="{url}" data-track="play in browser">Play now</a>{badge}</div>'
+            f'<p class="fine-line on-iphone"><a href="{url}" data-track="play in browser (iphone)">Or play in your browser</a></p>')
 
 
 def status_text(g):
@@ -478,7 +499,7 @@ def game_page(s, g):
   <div class="ghead">
       <div class="gtitle"><img class="gicon" src="/{slug}/icon.png" alt="{e(g['name'])} app icon" width="512" height="512"><div><h1>{e(g['name'])}</h1>{pill(g)}</div></div>
       <p class="lead">{e(g['description'])}</p>{ios_note(g)}
-      {f'<div class="actions">{store_badge(g)}</div>' if store_badge(g) else ""}{own_links}
+      {play_buttons(g)}{own_links}
     <div class="join-card" id="join">
       <div><h2>{"On Android? " if g.get("app_store_id") else ""}Get early access</h2><p>Be one of the first to play {e(g['name'])}{" on Android" if g.get("app_store_id") else ""}. Join the tester list and we'll send you an invite.</p></div>
       {wishlist_form(s, g)}
@@ -498,7 +519,7 @@ def game_page(s, g):
   </ul>
 """ + (f'  <p class="muted">{e(g["credit"])}</p>\n' if g.get("credit") else "") + "</div></section>" if feats else "")
     return page(f"{g['name']} · {s['studio']}", g["short"], body, s, icon=f"/{slug}/icon.png",
-                path=f"/{slug}/", image=f"/{slug}/banner.png", join_id="join-more")
+                path=f"/{slug}/", image=f"/{slug}/banner.png", join_id="join-more", app_store_id=g.get("app_store_id"))
 
 
 def online_names(s):

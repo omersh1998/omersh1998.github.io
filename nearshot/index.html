@@ -84,6 +84,9 @@
   .actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .fine-line { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
   @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+  .on-iphone { display: none; }
+  .is-iphone .on-iphone { display: block; }
+  .is-iphone .not-iphone, .is-android .ghead .appstore { display: none; }
   .stage { position: relative; display: grid; place-items: center; min-height: 540px; }
   .phone { width: min(270px, 70vw); background: var(--black); padding: 10px; border-radius: 44px; box-shadow: var(--shadow), 0 0 0 2px #3a2522 inset;
            position: relative; }
@@ -211,6 +214,8 @@
   .consent div { display: flex; gap: 10px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
 </style>
+<script>(function(u,c){if(/iPhone|iPod/.test(u))c.add("is-iphone");else if(/Android/.test(u))c.add("is-android")})(navigator.userAgent,document.documentElement.classList)</script>
+<meta name="apple-itunes-app" content="app-id=6851804507">
 <script>
 var CFG = {"ga4": "G-VJBXWN7D9V", "clarity": "", "wishlist": ""};
 window.dataLayer = window.dataLayer || [];
@@ -295,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <div class="ghead">
       <div class="gtitle"><img class="gicon" src="/nearshot/icon.png" alt="Nearshot app icon" width="512" height="512"><div><h1>Nearshot</h1><span class="pill live">Out now on iPhone · Android coming soon</span></div></div>
       <p class="lead">Five quick games a day that test your sense of time, color and distance, the same for everyone. You get one try at each, a score out of 500 and a new set tomorrow. Compare with friends and see who got closest.</p>
-      <div class="actions"><a class="btn store" href="https://apps.apple.com/app/id6851804507" data-track="download on the app store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.65-.17-3.23.97-4.07.97-.84 0-2.13-.95-3.5-.92-1.8.03-3.47 1.05-4.4 2.66-1.88 3.26-.48 8.08 1.35 10.72.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87s2.09.87 3.51.84c1.45-.02 2.37-1.32 3.25-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.02-2.83-1.09-2.86-4.28zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.05-2.36.71-3.12 1.6-.69.8-1.29 2.07-1.13 3.29 1.19.09 2.4-.6 3.15-1.49z"/></svg><span><small>Download on the</small>App Store</span></a></div><p class="fine-line"><a href="/nearshot/support.html">Support</a> · <a href="/nearshot/privacy.html">Privacy Policy</a></p>
+      <div class="actions"><a class="btn not-iphone" href="https://nearshot.tomatotomatogames.com/" data-track="play in browser">Play now</a><a class="btn store appstore" href="https://apps.apple.com/app/id6851804507" data-track="download on the app store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.65-.17-3.23.97-4.07.97-.84 0-2.13-.95-3.5-.92-1.8.03-3.47 1.05-4.4 2.66-1.88 3.26-.48 8.08 1.35 10.72.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87s2.09.87 3.51.84c1.45-.02 2.37-1.32 3.25-2.62 1.03-1.5 1.45-2.96 1.47-3.03-.03-.02-2.83-1.09-2.86-4.28zM14.37 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.05-2.36.71-3.12 1.6-.69.8-1.29 2.07-1.13 3.29 1.19.09 2.4-.6 3.15-1.49z"/></svg><span><small>Download on the</small>App Store</span></a></div><p class="fine-line on-iphone"><a href="https://nearshot.tomatotomatogames.com/" data-track="play in browser (iphone)">Or play in your browser</a></p><p class="fine-line"><a href="/nearshot/support.html">Support</a> · <a href="/nearshot/privacy.html">Privacy Policy</a></p>
     <div class="join-card" id="join">
       <div><h2>On Android? Get early access</h2><p>Be one of the first to play Nearshot on Android. Join the tester list and we'll send you an invite.</p></div>
       <form class="wishlist">

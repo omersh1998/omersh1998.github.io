@@ -67,6 +67,7 @@
       "name": "Nearshot",
       "package": "com.nearshot.daily",
       "app_store_id": "6851804507",
+      "web_url": "https://nearshot.tomatotomatogames.com/",
       "status": "testing",
       "own_privacy": true,
       "short": "Five quick daily games. How close can you get?",

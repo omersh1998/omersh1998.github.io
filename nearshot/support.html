@@ -84,6 +84,9 @@
   .actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .fine-line { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
   @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+  .on-iphone { display: none; }
+  .is-iphone .on-iphone { display: block; }
+  .is-iphone .not-iphone, .is-android .ghead .appstore { display: none; }
   .stage { position: relative; display: grid; place-items: center; min-height: 540px; }
   .phone { width: min(270px, 70vw); background: var(--black); padding: 10px; border-radius: 44px; box-shadow: var(--shadow), 0 0 0 2px #3a2522 inset;
            position: relative; }
@@ -211,6 +214,7 @@
   .consent div { display: flex; gap: 10px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
 </style>
+<script>(function(u,c){if(/iPhone|iPod/.test(u))c.add("is-iphone");else if(/Android/.test(u))c.add("is-android")})(navigator.userAgent,document.documentElement.classList)</script>
 <script>
 var CFG = {"ga4": "G-VJBXWN7D9V", "clarity": "", "wishlist": ""};
 window.dataLayer = window.dataLayer || [];

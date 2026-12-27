@@ -49,7 +49,7 @@ If you change the script later, use Deploy → Manage deployments → Edit → N
 2. Put `icon.png` (512×512), `banner.png` (1024×500) and `shots/1.jpg…N.jpg` (540×960) in `_src/games/<slug>/`.
    Optional: `"online": true` for a game that keeps accounts on our own server (the privacy policy and terms then say so), `"shots_wide": true` for landscape screenshots, `"credit"` for a line under the features. `"ios_name"` for a game with another name on the App Store: the site then says "On iPhone, this game is called …" (Fusion Masters is "Fusion Monsters" on iOS).
 3. Run `python _src/build.py`, then commit and push. The privacy policy and the home page pick up the new game by themselves.
-4. When the game is public on Google Play, set its `"status"` to `"live"`. The page then shows a "Get it on Google Play" link. When it is on the App Store, add `"app_store_id"` (the number in its App Store link) for a "Download on the App Store" button.
+4. When the game is public on Google Play, set its `"status"` to `"live"`. The page then shows a "Get it on Google Play" link. When it is on the App Store, add `"app_store_id"` (the number in its App Store link) for a "Download on the App Store" button. For a game with a web version, add `"web_url"`: its page then shows "Play now", and iPhones get the App Store button first.
 
 **Play Console:** create the app, then:
 - Store settings: website `https://tomatotomatogames.com`, email `support@tomatotomatogames.com`
