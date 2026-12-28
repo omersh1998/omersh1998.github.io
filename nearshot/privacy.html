@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Nearshot is a daily perception game. We collect as little as possible: no email, no phone number, no location, no contacts, no advertising IDs, no advertising and no outside analytics services. We record a few steps in the game to see where players stop (below), and we don’t track you across other apps or websites.</p>
 
 <h2>What stays on your phone</h2>
-<p>Your daily results, scores, streak and stats are saved on your device. Deleting the app deletes them. To pick a language, the app reads your phone’s language, region and time zone settings. Your language choice is saved on your phone, and none of this is sent to us. If you turn on the daily reminder, your phone schedules it itself.</p>
+<p>Your daily results, scores, streak and stats are saved on your device. Deleting the app deletes them. To pick a language, the app reads your phone’s language, region and time zone settings. Your language choice is saved on your phone, and none of this is sent to us. If you turn on the daily reminder, your phone schedules it itself; we only store whether it is on.</p>
 
 <h2>What we store on our server</h2>
 <p>To run the leaderboards, the app creates an anonymous player ID when you first open it. We store:</p>
@@ -313,11 +313,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <li>the display name shown on leaderboards (one is made up for you; you can change it);</li>
   <li>your daily game scores and the dates you played;</li>
   <li>basic usage: the days you opened the app, which games you started and finished, and whether you tapped share or opened the leaderboard;</li>
+  <li>what you last played on (iPhone, Android or browser) and whether the daily reminder is on;</li>
   <li>your friend code and the list of friends you added by code;</li>
   <li>blocks: if you block a player, we store who blocked whom, the blocked player&rsquo;s name and the date;</li>
   <li>reports: if you report a player, or another player reports you, we store who reported whom, the reason, the name that was reported and the date.</li>
 </ul>
-<p>Your display name, scores and rank are visible to other players on the leaderboards. Friends you add can see your results on the friends board. Names are checked against a list of blocked words, and a name that several players report is hidden from others. We never tell a player who reported them.</p>
+<p>Your display name, scores, rank and what you play on (iPhone, Android or browser) are visible to other players on the leaderboards. Friends you add can see your results on the friends board. Names are checked against a list of blocked words, and a name that several players report is hidden from others. We never tell a player who reported them.</p>
 
 <h2>Who processes the data</h2>
 <p>The leaderboard data is hosted by <a href="https://supabase.com/privacy">Supabase</a>, our database provider. Like any online service, it receives your IP address and basic device or browser information when the app connects, and keeps them in its sign-in records and technical logs. We do not use them to identify or track you. We do not sell your data or share it with anyone else, and we do not use it for advertising.</p>
